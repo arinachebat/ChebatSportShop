@@ -1,0 +1,48 @@
+<h2 class="mb-4">Корзина покупателя</h2>
+
+@if (orderSuccess) {
+  <div class="alert alert-success">
+    🎉 Заказ успешно оформлен! Товары списаны со склада, а заказ передан администратору.
+    <div class="mt-2">
+      <a routerLink="/catalog" class="btn btn-sm btn-success">Вернуться в каталог</a>
+    </div>
+  </div>
+}
+
+@if (store.cart.length > 0) {
+  <table class="table table-bordered align-middle bg-white shadow-sm">
+    <thead class="table-light">
+      <tr>
+        <th>Товар</th>
+        <th>Цена</th>
+        <th>Количество</th>
+        <th>Сумма</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of store.cart; track item.product.id) {
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.product.price }} ₽</td>
+          <td>{{ item.quantity }} шт.</td>
+          <td class="fw-bold">{{ item.product.price * item.quantity }} ₽</td>
+          <td class="text-end">
+            <button class="btn btn-outline-danger btn-sm" (click)="store.removeFromCart(item.product.id)">
+              Удалить
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="d-flex justify-content-between align-items-center mt-3 p-3 bg-light rounded">
+    <h4 class="mb-0">Итого: {{ store.getCartTotal() }} ₽</h4>
+    <button class="btn btn-success btn-lg" (click)="makeOrder()">Оформить заказ</button>
+  </div>
+} @else if (!orderSuccess) {
+  <div class="alert alert-info">
+    Ваша корзина пока пуста. <a routerLink="/catalog">Перейти к выбору спортинвентаря</a>.
+  </div>
+}
